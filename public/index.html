@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goals & Commission Mailer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#1b2430;--mut:#667385;--line:#d5dce5;--bg:#f3f5f8;--card:#fff;--ac:#0b57a4;--ok:#0a7a3d;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#12263f;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:600}
+nav{display:flex;gap:4px}nav button{background:transparent;color:#b9c7d9;border:0;padding:8px 16px;border-radius:6px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:#12263f;font-weight:600}
+main{max-width:1180px;margin:20px auto;padding:0 16px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px}p.h{color:var(--mut);margin:0 0 10px;font-size:13px}
+input,select,textarea,button{font:inherit}input[type=text],input[type=email],input[type=number],input:not([type]),select,textarea{border:1px solid var(--line);border-radius:5px;padding:6px 8px;width:100%;background:#fff;color:var(--ink)}
+input[type=color]{width:34px;height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff}
+button{border:1px solid var(--line);background:#fff;border-radius:5px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button:hover{background:#eef2f7}button.pr{background:var(--ac);border-color:var(--ac);color:#fff}button.pr:hover{background:#094887}button.dg{color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+table.g{width:100%;border-collapse:collapse}table.g th{text-align:left;font-size:12px;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}table.g td{padding:5px 6px;vertical-align:top;border-bottom:1px solid #edf0f4}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.row label{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mut)}
+.cc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ccw{display:flex;gap:2px;width:210px}.ccw button{padding:4px 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.f label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}
+.thumb{display:flex;gap:10px;align-items:center;border:1px dashed var(--line);border-radius:6px;padding:8px;margin:6px 0}.thumb img{height:46px;border-radius:4px}
+.lay{display:grid;grid-template-columns:330px 1fr;gap:14px}.li{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.li.on{background:#e6f0fb;border-color:#b8d3ef}.li small{color:var(--mut);display:block}.tag{margin-left:auto;font-size:11px;padding:2px 7px;border-radius:10px;background:#eef2f7}
+.tag.ok{background:#dff3e6;color:var(--ok)}.tag.er{background:#fbe3e1;color:var(--bad)}.tag.wa{background:#fff2cc;color:#8a6100}
+.hd{font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}.hd b{display:inline-block;width:70px;color:var(--mut);font-weight:500}
+iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:6px;background:#fff}
+pre{background:#12263f;color:#dbe7f5;padding:12px;border-radius:6px;overflow:auto;font-size:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#12263f;color:#fff;padding:9px 16px;border-radius:6px;display:none;z-index:9}
+.sw{overflow-x:auto}@media(max-width:860px){.two,.lay,.three{grid-template-columns:1fr}}
+#login{display:none;position:fixed;inset:0;background:#12263f;align-items:center;justify-content:center;z-index:20}
+body.locked #login{display:flex}body.locked main,body.locked header{display:none}
+#login form{background:#fff;border-radius:10px;padding:26px;width:min(340px,92vw)}#login label{display:block;font-size:12px;color:var(--mut);margin:10px 0 3px}
+</style></head><body class="locked">
+<div id="login"><form onsubmit="doLogin(event)"><h2>Backoffice sign in</h2><p class="h">Goals & Commission Mailer</p><label>Username</label><input id="lu" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password"><p id="le" style="color:var(--bad);min-height:20px;margin:8px 0"></p><button class="pr" style="width:100%">Sign in</button></form></div>
+<header><h1>Goals & Commission Mailer</h1>
+<nav><button data-t="t1" class="on">1 · Mailing list</button><button data-t="t2">2 · Email content</button><button data-t="t3">3 · Review & send</button></nav><button onclick="logout()" style="margin-left:auto">Sign out</button></header>
+<main>
+<section id="t1" class="on">
+ <div class="card"><h2>Employees</h2><p class="h">One row per employee. Use “+ CC” to add as many CC addresses as needed.</p>
+ <div class="row"><button class="pr" onclick="addEmp()">+ Add employee</button><label class="pr" style="cursor:pointer"><span style="padding:6px 12px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:#fff">Import list (Excel/CSV)</span><input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impEmps(this)"></label>
+ <button onclick="dlEmps()">Download list template</button><span class="h" style="margin:0">Columns: Name, Email, CC1, CC2, CC3…</span></div>
+ <div class="sw"><table class="g"><thead><tr><th style="width:20%">Employee name</th><th style="width:24%">Email</th><th>CC emails</th><th></th></tr></thead><tbody id="emps"></tbody></table></div></div>
+</section>
+
+<section id="t2">
+ <div class="two">
+  <div class="card f"><h2>Sending setup</h2>
+   <label>Month label (used as {{month}}, {{MONTH}}, {{monthname}})</label><input id="s_month" oninput="S.month=this.value;save()">
+   <label>Subject ({{name}} and {{month}} work here)</label><input id="s_subject" oninput="S.subject=this.value;save()">
+   <label>Sender display name (mail goes from telenor.servicecentre@gmail.com)</label><input id="s_from" oninput="S.fromName=this.value;save()">
+   <label>CC on every email (comma separated, optional)</label><input id="s_ccall" oninput="S.commonCc=this.value;save()">
+   <p class="h" style="margin-top:12px">Emails are sent by the server from the Gmail account set up in Netlify. No Gmail login details are stored in this page.</p>
+  </div>
+  <div class="card"><h2>Attachments (sent with every email)</h2><p class="h">Two common pictures.</p><div id="imgs"></div>
+   <div class="row" style="margin-top:14px"><button onclick="bak()">Back up all settings</button><label><span style="padding:6px 12px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:#fff;cursor:pointer">Restore backup</span><input type="file" accept=".json" hidden onchange="rest(this)"></label></div></div>
+ </div>
+
+ <div class="card"><h2>Metrics (terms)</h2><p class="h">Tick the terms that should appear in the table. Add or delete terms; colours and default values apply to everyone unless overridden per employee below.</p>
+  <div class="row"><label>Column headings</label><input style="width:140px" id="h0" oninput="S.hdr[0]=this.value;save()"><input style="width:140px" id="h1" oninput="S.hdr[1]=this.value;save()"><input style="width:200px" id="h2" oninput="S.hdr[2]=this.value;save()"></div>
+  <div class="sw"><table class="g"><thead><tr><th>Show</th><th>Term</th><th>Default goal</th><th>Default requirement</th><th>Term colours</th><th>Goal bg</th><th>Req bg</th><th></th></tr></thead><tbody id="terms"></tbody></table></div>
+  <div class="row"><button class="pr" onclick="addTerm()">+ Add term</button></div></div>
+
+ <div class="card"><h2>Values per employee</h2>
+  <div class="row"><select id="valEmp" style="max-width:300px" onchange="rVals()"></select>
+  <label><span style="padding:6px 12px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:#fff;cursor:pointer">Upload values (Excel/CSV)</span><input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impVals(this)"></label>
+  <button onclick="dlVals()">Download values template</button></div>
+  <p class="h">File columns: Employee (name or email; leave blank to set defaults for everyone), Term, Goal, Mandatory Requirement. Unknown terms are added automatically. Empty cells fall back to the defaults.</p>
+  <div class="sw"><table class="g"><thead><tr><th>Term</th><th>Goal</th><th>Mandatory requirement</th></tr></thead><tbody id="vals"></tbody></table></div></div>
+
+ <div class="card"><h2>Email body (common to all employees)</h2><p class="h">Every line is editable: text, colours, size, font, bold/underline. Use {{name}}, {{month}}, {{MONTH}}, {{monthname}}. Move the table block to place it.</p>
+  <div id="blocks"></div><div class="row"><button class="pr" onclick="addBlock()">+ Add line</button></div></div>
+</section>
+
+<section id="t3">
+ <div class="lay">
+  <div class="card"><h2>Ready to send</h2>
+   <div class="row"><button onclick="selAll(1)">Select all</button><button onclick="selAll(0)">Clear</button></div>
+   <div id="slist"></div>
+   <div class="row" style="margin-top:12px"><button class="pr" id="sendBtn" onclick="sendAll()">Send emails</button></div>
+   <div class="f"><label>Send a test of the selected preview to</label><div class="row" style="margin-top:0"><input id="testTo" placeholder="you@example.com"><button onclick="sendTest()">Test</button></div></div>
+   <p class="h" id="sum"></p></div>
+  <div class="card"><div class="hd" id="phd"></div><iframe id="pv" title="Email preview"></iframe></div>
+ </div>
+</section>
+</main><div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const FONTS=['Verdana','Cambria','Arial','Georgia','Tahoma','Times New Roman'];
+const T=(name,o)=>Object.assign({id:uid(),name,inc:true,tbg:'#ffff00',tcol:'#000000',gbg:'#bdd7ee',rbg:'#ffccff',dg:'',dr:'100%'},o);
+const B=(text,o)=>Object.assign({id:uid(),type:'text',text,color:'#222222',bg:'',size:15,bold:true,u:false,font:'Verdana',prefix:'',pbg:'#ff0000',pcol:'#000000'},o);
+function defaults(){return{month:'November 2026',subject:'{{month}} Goals & Commission Plan',fromName:'Telenor Service Centre',url:'',key:'',commonCc:'',hdr:['TERMS','Goals','Mandatory Requirement'],
+emps:[{id:uid(),name:'Stephanie',email:'',cc:[''],vals:{},sel:true}],
+terms:[T('Home Store',{gbg:'#f8cbad',rbg:'#ffffff',dg:'Walters & Little York',dr:''}),T('GA Goal',{dg:'45',dr:'90%',rbg:'#66ff99'}),T('Upgrade Goal',{dg:'11',dr:'90%',rbg:'#66ff99'}),T('Act Fee Goal',{dg:'50%'}),T('APO Goal',{dg:'$46'}),T('PPP Goal',{dg:'4'}),T('Protect Goal',{dg:'50%'}),
+T('Store ABP Goal',{tbg:'#002060',tcol:'#ffffff',gbg:'#00ff00',dg:'20%'}),T('Store CHI Goal',{tbg:'#002060',tcol:'#ffffff',gbg:'#00ff00',dg:'4'}),T('Upgrade Plus',{dg:'15%'})],
+blocks:[B('Hi, {{name}}',{size:11,color:'#000000'}),B('Below are your Goals and Commission plan for {{month}} in a new look for better and easy understanding.'),B('{{MONTH}} GOALS & MANDATORY METRICS',{bg:'#ffff00',color:'#000000'}),{id:uid(),type:'table'},
+B('Each employee will have a Cricket Home Internet Goal based on their Home Store’s assigned goal. Similar to the Store ABP goal, everyone is expected to contribute toward achieving the store’s target.',{size:24,bg:'#1ec8ff',color:'#0a0a14',u:true}),
+B('Please note that failure to achieve the store’s Home Internet Goal may impact commission payouts.',{bg:'#c00000',color:'#ffffff'}),
+B('For any questions or clarification, please reach out to your Manager or District Manager.',{bg:'#c8c8c8',color:'#000000'}),
+B('{{MONTH}} Commission Plan has been attached to this email.',{bg:'#00ff00',color:'#000000'}),B('{{MONTH}} Chargeback Policy has been attached to this email.',{bg:'#00ff00',color:'#000000'}),
+B('For {{monthname}}, individual APO and Store APO will be calculated manually. So obviously, it will not match Compass. Please make a note of this.',{size:28,font:'Cambria',bg:'#ff0000',color:'#ffff00'}),
+B('If you are struggling with any metric, talk to your DM early in the month and he will help you figure it out.',{size:26,font:'Cambria',bg:'#002060',color:'#ffffff'}),
+B('- You will lose half of your commission pay if you are late thrice or more in a single pay period.',{bg:'#ffff00',color:'#000000',prefix:'NOTE'})]}}
+let S;try{S=JSON.parse(localStorage.getItem('gcm_v1'))}catch(e){}S=S||defaults();let IM=[null,null];
+try{IM=JSON.parse(localStorage.getItem('gcm_img'))||IM}catch(e){}
+const save=()=>{try{localStorage.setItem('gcm_v1',JSON.stringify(S))}catch(e){toast('Could not save in this browser')}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on');if(b.dataset.t=='t3')rSend()});
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save()};
+
+/* ---------- Tab 1 ---------- */
+function rEmps(){$('#emps').innerHTML=S.emps.map((e,i)=>`<tr><td><input value="${esc(e.name)}" oninput="S.emps[${i}].name=this.value;save()"></td><td><input type="email" value="${esc(e.email)}" oninput="S.emps[${i}].email=this.value;save()"></td><td><div class="cc">${e.cc.map((c,j)=>`<span class="ccw"><input type="email" placeholder="cc email" value="${esc(c)}" oninput="S.emps[${i}].cc[${j}]=this.value;save()"><button title="Remove" onclick="S.emps[${i}].cc.splice(${j},1);save();rEmps()">×</button></span>`).join('')}<button onclick="S.emps[${i}].cc.push('');save();rEmps()">+ CC</button></div></td><td><button class="dg" onclick="if(confirm('Delete ${esc(e.name).replace(/'/g,'')}?')){S.emps.splice(${i},1);save();rAll()}">Delete</button></td></tr>`).join('')||'<tr><td colspan=4 class="h">No employees yet. Add one or import a file.</td></tr>'}
+function addEmp(){S.emps.push({id:uid(),name:'',email:'',cc:[''],vals:{},sel:true});save();rAll()}
+const rows=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const wb=XLSX.read(fr.result,{type:'array'});r(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false}))};fr.readAsArrayBuffer(f)});
+const K=(o,p)=>{const k=Object.keys(o).find(k=>k.trim().toLowerCase().startsWith(p));return k?String(o[k]).trim():''};
+async function impEmps(inp){const f=inp.files[0];if(!f)return;const r=await rows(f);let n=0;
+r.forEach(o=>{const name=K(o,'name'),email=K(o,'email');if(!name&&!email)return;const cc=Object.keys(o).filter(k=>/^cc/i.test(k.trim())).map(k=>String(o[k]).trim()).filter(Boolean);
+let e=S.emps.find(x=>x.email&&x.email.toLowerCase()==email.toLowerCase());if(!e){e={id:uid(),vals:{},sel:true};S.emps.push(e)}Object.assign(e,{name,email,cc:cc.length?cc:['']});n++});
+S.emps=S.emps.filter(e=>e.name||e.email);save();rAll();toast(n+' employees imported');inp.value=''}
+function dl(data,name){const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Sheet1');XLSX.writeFile(wb,name)}
+function dlEmps(){const m=Math.max(2,...S.emps.map(e=>e.cc.length));dl(S.emps.map(e=>{const o={Name:e.name,Email:e.email};for(let i=0;i<m;i++)o['CC'+(i+1)]=e.cc[i]||'';return o}),'mailing-list.xlsx')}
+
+/* ---------- Tab 2 ---------- */
+function rSet(){[['s_month','month'],['s_subject','subject'],['s_from','fromName'],['s_ccall','commonCc']].forEach(([i,k])=>$('#'+i).value=S[k]||'');S.hdr.forEach((h,i)=>$('#h'+i).value=h)}
+function rImgs(){$('#imgs').innerHTML=[0,1].map(i=>{const m=IM[i];return `<div class="thumb">${m?`<img src="${m.dataUrl}" alt=""><span style="flex:1;word-break:break-all">${esc(m.name)}</span><button class="dg" onclick="IM[${i}]=null;svI();rImgs()">Remove</button>`:`<span style="flex:1">Picture ${i+1}: none</span><label><span style="padding:6px 12px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer">Upload</span><input type="file" accept="image/*" hidden onchange="upImg(${i},this)"></label>`}</div>`}).join('')}
+const svI=()=>{try{localStorage.setItem('gcm_img',JSON.stringify(IM))}catch(e){toast('Image too large to remember; re-upload next visit')}};
+function upImg(i,inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const keep=f.type=='image/png'&&f.size<700000;IM[i]={name:keep?f.name:f.name.replace(/\.\w+$/,'')+'.jpg',type:keep?'image/png':'image/jpeg',dataUrl:keep?r.result:c.toDataURL('image/jpeg',.85)};svI();rImgs()};im.src=r.result};r.readAsDataURL(f)}
+const st=(i,k,v)=>{S.terms[i][k]=v;save()};
+function rTerms(){$('#terms').innerHTML=S.terms.map((t,i)=>`<tr><td><input type="checkbox" ${t.inc?'checked':''} onchange="st(${i},'inc',this.checked)"></td><td><input value="${esc(t.name)}" oninput="st(${i},'name',this.value)"></td><td><input value="${esc(t.dg)}" oninput="st(${i},'dg',this.value);rVals()"></td><td><input value="${esc(t.dr)}" oninput="st(${i},'dr',this.value);rVals()"></td>
+<td><div class="row" style="margin:0"><input type="color" title="Term background" value="${t.tbg}" oninput="st(${i},'tbg',this.value)"><input type="color" title="Term text" value="${t.tcol}" oninput="st(${i},'tcol',this.value)"></div></td><td><input type="color" value="${t.gbg}" oninput="st(${i},'gbg',this.value)"></td><td><input type="color" value="${t.rbg}" oninput="st(${i},'rbg',this.value)"></td>
+<td style="white-space:nowrap"><button onclick="mv(S.terms,${i},-1);rTerms();rVals()">↑</button> <button onclick="mv(S.terms,${i},1);rTerms();rVals()">↓</button> <button class="dg" onclick="if(confirm('Delete term?')){S.terms.splice(${i},1);save();rTerms();rVals()}">✕</button></td></tr>`).join('')}
+function addTerm(){S.terms.push(T('New term',{dg:'',dr:'100%'}));save();rTerms();rVals()}
+const gv=(e,t,k)=>{const v=e&&e.vals&&e.vals[t.id];return v&&v[k]!==undefined?v[k]:(k=='g'?t.dg:t.dr)};
+function rVals(){const sel=$('#valEmp'),cur=sel.value;sel.innerHTML='<option value="">— Defaults for everyone —</option>'+S.emps.map(e=>`<option value="${e.id}">${esc(e.name||e.email||'(unnamed)')}</option>`).join('');sel.value=S.emps.some(e=>e.id==cur)?cur:'';
+const e=S.emps.find(x=>x.id==sel.value);
+$('#vals').innerHTML=S.terms.map((t,i)=>e?`<tr><td>${esc(t.name)}</td><td><input value="${esc(gv(e,t,'g'))}" oninput="sv('${e.id}','${t.id}','g',this.value)"></td><td><input value="${esc(gv(e,t,'r'))}" oninput="sv('${e.id}','${t.id}','r',this.value)"></td></tr>`:`<tr><td>${esc(t.name)}</td><td><input value="${esc(t.dg)}" oninput="st(${i},'dg',this.value);rTerms()"></td><td><input value="${esc(t.dr)}" oninput="st(${i},'dr',this.value);rTerms()"></td></tr>`).join('')}
+function sv(eid,tid,k,v){const e=S.emps.find(x=>x.id==eid);(e.vals[tid]=e.vals[tid]||{})[k]=v;save()}
+async function impVals(inp){const f=inp.files[0];if(!f)return;const r=await rows(f);let n=0;
+r.forEach(o=>{const who=K(o,'employee')||K(o,'name')||K(o,'email'),term=K(o,'term');if(!term)return;let t=S.terms.find(x=>x.name.toLowerCase()==term.toLowerCase());if(!t){t=T(term);S.terms.push(t)}
+const g=K(o,'goal'),q=K(o,'mand')||K(o,'req');
+if(!who){t.dg=g;t.dr=q}else{const w=who.toLowerCase(),e=S.emps.find(x=>(x.email||'').toLowerCase()==w||(x.name||'').toLowerCase()==w);if(!e)return;e.vals[t.id]={g,r:q}}n++});
+save();rTerms();rVals();toast(n+' values imported');inp.value=''}
+function dlVals(){const o=[];S.terms.forEach(t=>o.push({Employee:'',Term:t.name,Goal:t.dg,'Mandatory Requirement':t.dr}));S.emps.forEach(e=>S.terms.forEach(t=>o.push({Employee:e.email||e.name,Term:t.name,Goal:gv(e,t,'g'),'Mandatory Requirement':gv(e,t,'r')})));dl(o,'metrics-values.xlsx')}
+const sb=(i,k,v)=>{S.blocks[i][k]=v;save()};
+function rBlocks(){$('#blocks').innerHTML=S.blocks.map((b,i)=>{const ctl=`<div class="row" style="margin:0 0 0 auto"><button onclick="mv(S.blocks,${i},-1);rBlocks()">↑</button><button onclick="mv(S.blocks,${i},1);rBlocks()">↓</button><button class="dg" onclick="S.blocks.splice(${i},1);save();rBlocks()">✕</button></div>`;
+if(b.type=='table')return `<div class="card" style="background:#f6f9fd"><div class="row" style="margin:0"><b>▦ Metrics table goes here</b>${ctl}</div></div>`;
+return `<div class="card"><textarea rows="2" oninput="sb(${i},'text',this.value)">${esc(b.text)}</textarea><div class="row">
+<label>Text <input type="color" value="${b.color}" oninput="sb(${i},'color',this.value)"></label>
+<label>Highlight <input type="color" value="${b.bg||'#ffffff'}" oninput="sb(${i},'bg',this.value);this.parentNode.nextElementSibling.firstChild.checked=false"></label><label><input type="checkbox" ${b.bg?'':'checked'} onchange="sb(${i},'bg',this.checked?'':'#ffff00');rBlocks()">none</label>
+<label>Size <input type="number" style="width:62px" min="8" max="60" value="${b.size}" oninput="sb(${i},'size',+this.value||14)"></label>
+<select style="width:120px" onchange="sb(${i},'font',this.value)">${FONTS.map(f=>`<option ${f==b.font?'selected':''}>${f}</option>`).join('')}</select>
+<label><input type="checkbox" ${b.bold?'checked':''} onchange="sb(${i},'bold',this.checked)">Bold</label><label><input type="checkbox" ${b.u?'checked':''} onchange="sb(${i},'u',this.checked)">Underline</label>${ctl}</div>
+<div class="row"><label>Lead-in label <input style="width:110px" value="${esc(b.prefix)}" placeholder="e.g. NOTE" oninput="sb(${i},'prefix',this.value)"></label><label>bg <input type="color" value="${b.pbg}" oninput="sb(${i},'pbg',this.value)"></label><label>text <input type="color" value="${b.pcol}" oninput="sb(${i},'pcol',this.value)"></label></div></div>`}).join('')}
+function addBlock(){S.blocks.push(B('New line'));save();rBlocks()}
+function addTableBlock(){}
+function bak(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({S,IM})],{type:'application/json'}));a.download='mailer-backup.json';a.click()}
+function rest(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);S=d.S;IM=d.IM||[null,null];save();svI();rAll();toast('Backup restored')}catch(e){toast('Invalid backup file')}};r.readAsText(f)}
+
+/* ---------- Email builder ---------- */
+function sub(t,e){const m=S.month||'';return String(t).replace(/{{name}}/gi,e.name||'').replace(/{{MONTH}}/g,m.toUpperCase()).replace(/{{monthname}}/gi,m.split(' ')[0]).replace(/{{month}}/g,m)}
+const sp=(b,txt,bg,col)=>`<span style="font-family:${b.font},Arial,sans-serif;font-size:${b.size}px;font-weight:${b.bold?700:400};text-decoration:${b.u?'underline':'none'};color:${col};${bg?'background-color:'+bg+';':''}">${txt}</span>`;
+function tableHtml(e){const c='border:1px solid #000;padding:3px 10px;';const f=t=>S.terms.filter(t=>t.inc);
+const rs=f().map(t=>({t,g:gv(e,t,'g'),r:gv(e,t,'r')})).filter(x=>x.g!==''||x.r!=='');if(!rs.length)return'';
+return `<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #000;font-family:Cambria,Georgia,serif;font-size:13px;font-weight:bold;text-align:center;margin:0 0 18px 0"><tr>${S.hdr.map(h=>`<td style="${c}background-color:#000;color:#fff">${esc(h)}</td>`).join('')}</tr>`+
+rs.map(x=>`<tr><td style="${c}background-color:${x.t.tbg};color:${x.t.tcol};min-width:92px">${esc(x.t.name)}</td><td style="${c}background-color:${x.t.gbg};color:#000;min-width:130px">${esc(x.g)}</td><td style="${c}background-color:${x.t.rbg};color:#000;min-width:140px">${esc(x.r)}&nbsp;</td></tr>`).join('')+'</table>'}
+function buildHtml(e){return `<div style="font-family:Verdana,Arial,sans-serif;color:#222">`+S.blocks.map(b=>{if(b.type=='table')return tableHtml(e);
+const txt=esc(sub(b.text,e)).replace(/\n/g,'<br>');return `<p style="margin:0 0 12px 0;line-height:1.5">${b.prefix?sp(b,esc(sub(b.prefix,e)),b.pbg,b.pcol)+' ':''}${sp(b,txt,b.bg,b.color)}</p>`}).join('')+'</div>'}
+const okMail=s=>/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(s);
+const ccList=e=>[...(S.commonCc||'').split(/[,;]/),...e.cc].map(s=>s.trim()).filter(Boolean);
+const b64=d=>d.split(',')[1];
+function payload(e,to,cc){return{to,cc:cc.join(','),subject:sub(S.subject,e),html:buildHtml(e),fromName:S.fromName,attachments:IM.filter(Boolean).map(m=>({name:m.name,type:m.type,data:b64(m.dataUrl)}))}}
+
+/* ---------- Tab 3 ---------- */
+let cur=0;const stt={};
+function problem(e){if(!okMail(e.email))return'Missing/invalid email';const bad=ccList(e).find(c=>!okMail(c));return bad?'Invalid CC: '+bad:''}
+function rSend(){if(cur>=S.emps.length)cur=0;
+$('#slist').innerHTML=S.emps.map((e,i)=>{const p=problem(e),s=stt[e.id];return `<div class="li ${i==cur?'on':''}" onclick="cur=${i};rSend()"><input type="checkbox" ${e.sel!==false?'checked':''} onclick="event.stopPropagation()" onchange="S.emps[${i}].sel=this.checked;save();rSum()"><div><b>${esc(e.name||'(no name)')}</b><small>${esc(e.email)}</small></div><span class="tag ${p?'wa':s=='Sent'?'ok':s&&s!='Sending…'?'er':''}">${p?'Check':s||'Ready'}</span></div>`}).join('')||'<p class="h">Add employees in tab 1.</p>';
+rSum();const e=S.emps[cur];if(!e){$('#phd').innerHTML='';$('#pv').srcdoc='';return}
+const p=problem(e),cc=ccList(e);
+$('#phd').innerHTML=`<div><b>From</b>telenor.servicecentre@gmail.com</div><div><b>To</b>${esc(e.email)}</div><div><b>Cc</b>${esc(cc.join(', '))||'—'}</div><div><b>Subject</b>${esc(sub(S.subject,e))}</div><div><b>Attached</b>${IM.filter(Boolean).map(m=>esc(m.name)).join(', ')||'No pictures uploaded'}</div>${p?`<div style="color:var(--bad)"><b>Problem</b>${esc(p)}</div>`:''}`;
+$('#pv').srcdoc=`<body style="margin:12px">${buildHtml(e)}${IM.filter(Boolean).map(m=>`<p style="font:12px Arial;color:#667">Attachment: ${esc(m.name)}</p>`).join('')}</body>`}
+function rSum(){const n=S.emps.filter(e=>e.sel!==false).length;$('#sum').textContent=n+' of '+S.emps.length+' selected.'}
+const selAll=v=>{S.emps.forEach(e=>e.sel=!!v);save();rSend()};
+async function post(e,to,cc){const r=await fetch('/.netlify/functions/send',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TK()},body:JSON.stringify(payload(e,to,cc))});let j={};try{j=await r.json()}catch(x){}
+if(r.status==401){logout();throw new Error('Session expired, sign in again')}if(!j.ok)throw new Error(j.error||'Send failed ('+r.status+')')}
+async function sendAll(){const list=S.emps.filter(e=>e.sel!==false);if(!list.length)return toast('Select at least one employee');
+const bad=list.filter(problem);if(bad.length)return toast('Fix first: '+bad.map(e=>e.name||e.email).join(', '));
+if(!confirm(`Send ${list.length} email(s) from telenor.servicecentre@gmail.com?`))return;
+$('#sendBtn').disabled=true;for(const e of list){stt[e.id]='Sending…';rSend();try{await post(e,e.email,ccList(e));stt[e.id]='Sent'}catch(x){stt[e.id]='Failed: '+x.message;console.error(x)}rSend();await new Promise(r=>setTimeout(r,800))}
+$('#sendBtn').disabled=false;const f=list.filter(e=>stt[e.id]!='Sent').length;toast(f?f+' failed. Hover/check status.':'All emails sent')}
+async function sendTest(){const to=$('#testTo').value.trim(),e=S.emps[cur];if(!okMail(to))return toast('Enter a valid test address');if(!e)return;
+try{toast('Sending test…');await post(e,to,[]);toast('Test sent to '+to)}catch(x){toast('Test failed: '+x.message)}}
+function rAll(){rEmps();rSet();rImgs();rTerms();rVals();rBlocks()}
+/* ---------- Sign-in ---------- */
+const TK=()=>sessionStorage.getItem('gcm_tk');
+function authed(){const t=TK();if(!t)return false;try{return JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).exp>Date.now()}catch(e){return false}}
+const gate=()=>document.body.classList.toggle('locked',!authed());
+async function doLogin(ev){ev.preventDefault();$('#le').textContent='';try{const r=await fetch('/.netlify/functions/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#lu').value.trim(),password:$('#lp').value})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Sign in failed');sessionStorage.setItem('gcm_tk',j.token);$('#lp').value='';gate()}catch(e){$('#le').textContent=e.message}}
+function logout(){sessionStorage.removeItem('gcm_tk');gate()}
+gate();rAll();
+</script></body></html>
